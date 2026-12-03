@@ -1,0 +1,23 @@
+{
+	"required": true,
+	"package": "com.arutzo.fletchemy.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"ExampleMixin",
+		"AbstractArrowMixin",
+		"ArrowMixin",
+		"PlayerMixin",
+		"ProjectileWeaponItemMixin",
+		"AreaEffectCloudMixin",
+		"ItemEntityMixin",
+		"AreaEffectCloudMixin",
+		"ItemEntityMixin",
+		"QuiverInventoryClickMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "fletchemy",
+  "version": "${version}",
+  "name": "Fletchemy",
+  "authors": ["Arutzo"],
+  "description": "Arrow alchemy for the fletching table: combine potion effects, create effect clouds, and carry your arrows in a quiver.",
+  "license": "Fletchemy Attribution License 1.0",
+  "icon": "assets/fletchemy/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.arutzo.fletchemy.Fletchemy"
+    ],
+    "client": [
+      "com.arutzo.fletchemy.client.FletchemyClient"
+    ],
+    "modmenu": [
+      "com.arutzo.fletchemy.client.FletchemyModMenu"
+    ]
+  },
+  "mixins": [
+    "fletchemy.mixins.json",
+    {
+      "config": "fletchemy.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

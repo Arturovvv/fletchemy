@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fletchemy:item/quiver_0"
+  },
+  "overrides": [
+    { "predicate": { "fletchemy:quiver_fill": 0.1 }, "model": "fletchemy:item/quiver_3" },
+    { "predicate": { "fletchemy:quiver_fill": 0.3 }, "model": "fletchemy:item/quiver_4" },
+    { "predicate": { "fletchemy:quiver_fill": 0.5 }, "model": "fletchemy:item/quiver_5" }
+  ]
+}

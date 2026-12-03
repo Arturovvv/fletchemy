@@ -1,0 +1,94 @@
+Fletchemy Attribution License
+Version 1.0
+
+Copyright (c) 2026 Arutzo
+
+1. Scope
+
+This license applies to the original portions of Fletchemy for which
+Arutzo holds the applicable rights and which are distributed under
+this license (the "Software").
+
+Third-party code, assets, libraries, and other materials remain subject
+to their own licenses. This license does not grant rights that Arutzo
+does not hold.
+
+2. Permissions
+
+Subject to the conditions below, you may use, copy, modify, and
+redistribute the Software in source or compiled form, including:
+
+- including the Software in modpacks;
+- hosting copies on other websites;
+- publishing modified versions;
+- commercial use and redistribution.
+
+You are not required by this license to publish the source code of
+your modifications.
+
+3. Attribution and License Notice
+
+When redistributing the Software or substantial portions of it, you
+must retain this license and the original copyright notice.
+
+You must clearly identify the original project as "Fletchemy" and its
+original author as "Arutzo".
+
+For a download hosted on a website, this attribution must appear in
+the download description or on the associated project page.
+
+For a modpack or other bundled distribution, attribution may appear
+in a reasonably accessible mod list, credits file, README, or
+equivalent documentation.
+
+4. Link to the Original Project
+
+Redistributions must provide at least one original CurseForge or
+Modrinth project URL designated by Arutzo in the official release's
+metadata, README, or accompanying documentation.
+
+The URL must identify the original Fletchemy project, not merely a
+third-party mirror or a modified version.
+
+A clickable link is required where the distribution platform supports
+links. Otherwise, the complete URL must be provided as text.
+
+Existing original-project notices and links must not be removed or
+replaced with links that falsely identify another project as the
+original.
+
+5. Modified Versions
+
+If you distribute a modified version, you must:
+
+- clearly state that it is a modified, unofficial version;
+- provide a brief description of your changes in the distribution
+  description or accompanying documentation;
+- retain the original attribution, copyright notice, license, and
+  original-project link required above.
+
+You may identify yourself as the author of your own modifications,
+but you must not claim authorship of the original Software.
+
+Your modifications and their terms must not remove the attribution
+obligations or permissions applying to the original portions under
+this license.
+
+6. No Misrepresentation or Endorsement
+
+You must not falsely claim that you created the original Fletchemy
+project or present another person as its sole original author.
+
+This license does not grant permission to claim that Arutzo endorses,
+supports, or maintains your redistribution or modified version.
+
+7. Disclaimer
+
+TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED
+"AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE COPYRIGHT HOLDER SHALL
+NOT BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM
+THE SOFTWARE OR ITS USE.
