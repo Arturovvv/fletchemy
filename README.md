@@ -1,4 +1,4 @@
-# Flatching table expanded
+# Fletchemy
 
 ## Setup
 
