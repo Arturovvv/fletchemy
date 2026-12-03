@@ -1,9 +1,24 @@
 # Fletchemy
 
-## Setup
+A Fabric mod for Minecraft 1.21.1. Mix several potion effects into one arrow, make effect clouds, and carry your arrows in a quiver.
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+## Features
+
+- Fletching table window: combine effect arrows with up to 3 potions and an additive
+- Effect clouds, with Cloud and Direct hit modes
+- Additives: redstone, glowstone, dragon's breath, sugar, gold nugget
+- 5-slot quiver that bows and crossbows take arrows from
+
+## Requirements
+
+- Minecraft 1.21.1
+- Fabric Loader and Fabric API
+- Mod Menu (optional)
+
+## Download
+
+https://modrinth.com/mod/fletchemy
 
 ## License
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+Fletchemy Attribution License 1.0. See the LICENSE file.
