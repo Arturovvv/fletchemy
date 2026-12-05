@@ -60,6 +60,56 @@ public class QuiverItem extends Item implements Equipable {
         CustomData.update(DataComponents.CUSTOM_DATA, quiver, tag -> tag.putInt(SELECTED_KEY, slot));
     }
 
+    /** Колчан игрока: сначала надетый, потом любой из инвентаря. */
+    public static ItemStack findQuiver(Player player) {
+        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        if (chest.getItem() instanceof QuiverItem) {
+            return chest;
+        }
+
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            if (stack.getItem() instanceof QuiverItem) {
+                return stack;
+            }
+        }
+
+        return ItemStack.EMPTY;
+    }
+
+
+    /** Переключает выбор на следующую непустую ячейку. Вызывать только на сервере. */
+    public static void cycleSelectedArrow(Level level, Player player, ItemStack quiver) {
+        QuiverContainer container = new QuiverContainer(quiver);
+        int current = getSelectedSlot(quiver);
+        int next = -1;
+
+        for (int step = 1; step <= SIZE; step++) {
+            int candidate = (current + step) % SIZE;
+            if (!container.getItem(candidate).isEmpty()) {
+                next = candidate;
+                break;
+            }
+        }
+
+        if (next < 0) {
+            player.displayClientMessage(
+                    Component.translatable("message.fletchemy.quiver_no_arrows"), true);
+            return;
+        }
+
+        setSelectedSlot(quiver, next);
+        playWorldSound(level, player, SoundEvents.ARMOR_EQUIP_LEATHER.value(), 0.6F, 1.4F);
+
+        player.displayClientMessage(
+                Component.translatable(
+                        "message.fletchemy.quiver_selected",
+                        container.getItem(next).getHoverName()
+                ),
+                true
+        );
+    }
+
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
@@ -67,39 +117,7 @@ public class QuiverItem extends Item implements Equipable {
         // Shift + ПКМ: переключить выбранную стрелу
         if (player.isShiftKeyDown()) {
             if (!level.isClientSide) {
-                QuiverContainer container = new QuiverContainer(stack);
-                int current = getSelectedSlot(stack);
-                int next = -1;
-
-                for (int step = 1; step <= SIZE; step++) {
-                    int candidate = (current + step) % SIZE;
-                    if (!container.getItem(candidate).isEmpty()) {
-                        next = candidate;
-                        break;
-                    }
-                }
-
-                if (next < 0) {
-                    player.displayClientMessage(
-                            Component.translatable("message.fletchemy.quiver_no_arrows"), true);
-                } else {
-                    setSelectedSlot(stack, next);
-                    playWorldSound(
-                            level,
-                            player,
-                            SoundEvents.ARMOR_EQUIP_LEATHER.value(),
-                            0.6F,
-                            1.4F
-                    );
-
-                    player.displayClientMessage(
-                            Component.translatable(
-                                    "message.fletchemy.quiver_selected",
-                                    container.getItem(next).getHoverName()
-                            ),
-                            true
-                    );
-                }
+                cycleSelectedArrow(level, player, stack);
             }
 
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

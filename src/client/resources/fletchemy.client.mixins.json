@@ -3,7 +3,8 @@
 	"package": "com.arutzo.fletchemy.client.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
-		"ExampleClientMixin"
+		"ExampleClientMixin",
+		"QuiverCycleClickMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

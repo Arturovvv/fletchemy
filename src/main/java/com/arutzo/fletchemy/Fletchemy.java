@@ -3,6 +3,7 @@ package com.arutzo.fletchemy;
 import com.arutzo.fletchemy.item.QuiverContainer;
 import com.arutzo.fletchemy.item.QuiverItem;
 import com.arutzo.fletchemy.item.QuiverMenu;
+import com.arutzo.fletchemy.network.CycleQuiverArrowPayload;
 import com.arutzo.fletchemy.network.OpenEquippedQuiverPayload;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -43,6 +44,23 @@ public class Fletchemy implements ModInitializer {
 									new QuiverMenu(id, inventory, container, quiver),
 							quiver.getHoverName()
 					));
+				}
+		);
+
+		PayloadTypeRegistry.playC2S().register(
+				CycleQuiverArrowPayload.TYPE,
+				CycleQuiverArrowPayload.CODEC
+		);
+
+		ServerPlayNetworking.registerGlobalReceiver(
+				CycleQuiverArrowPayload.TYPE,
+				(payload, context) -> {
+					var player = context.player();
+					ItemStack quiver = QuiverItem.findQuiver(player);
+
+					if (!quiver.isEmpty()) {
+						QuiverItem.cycleSelectedArrow(player.level(), player, quiver);
+					}
 				}
 		);
 

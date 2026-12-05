@@ -1,5 +1,8 @@
 package com.arutzo.fletchemy.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
+import org.lwjgl.glfw.GLFW;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -225,6 +228,14 @@ public final class HudPositionSettings {
             int x = this.width / 2 - 100;
             int y = this.height / 2 - 10;
 
+            // Клавиша смены стрелы: включить (R) / выключить.
+            this.addRenderableWidget(
+                    Button.builder(cycleKeyText(), button -> {
+                        setCycleKeyEnabled(!cycleKeyEnabled());
+                        button.setMessage(cycleKeyText());
+                    }).bounds(x, y - 52, 200, 20).build()
+            );
+
             // Включить / выключить HUD-иконку выбранной стрелы.
             this.addRenderableWidget(
                     Button.builder(enabledText(), button -> {
@@ -252,6 +263,32 @@ public final class HudPositionSettings {
             );
         }
 
+        private static boolean cycleKeyEnabled() {
+            KeyMapping key = FletchemyClient.cycleQuiverArrowKey;
+            return key != null && !key.isUnbound();
+        }
+
+        private static void setCycleKeyEnabled(boolean on) {
+            KeyMapping key = FletchemyClient.cycleQuiverArrowKey;
+            if (key == null) {
+                return;
+            }
+
+            key.setKey(on
+                    ? InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_R)
+                    : InputConstants.UNKNOWN);
+            KeyMapping.resetMapping();
+            Minecraft.getInstance().options.save();
+        }
+
+        private static Component cycleKeyText() {
+            KeyMapping key = FletchemyClient.cycleQuiverArrowKey;
+            Component value = cycleKeyEnabled()
+                    ? key.getTranslatedKeyMessage()
+                    : Component.literal("Выключена");
+            return Component.literal("Клавиша смены стрелы: ").append(value);
+        }
+
         private Component enabledText() {
             return Component.literal(
                     "HUD колчана: " + (enabled ? "Включён" : "Выключен")
@@ -274,7 +311,7 @@ public final class HudPositionSettings {
                     this.font,
                     this.title,
                     this.width / 2,
-                    this.height / 2 - 55,
+                    this.height / 2 - 80,
                     0xFFFFFF
             );
 

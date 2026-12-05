@@ -4,6 +4,7 @@ import com.arutzo.fletchemy.Fletchemy;
 import com.arutzo.fletchemy.ModItems;
 import com.arutzo.fletchemy.ModMenus;
 import com.arutzo.fletchemy.item.QuiverItem;
+import com.arutzo.fletchemy.network.CycleQuiverArrowPayload;
 import com.arutzo.fletchemy.network.OpenEquippedQuiverPayload;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
@@ -25,6 +26,9 @@ import org.lwjgl.glfw.GLFW;
 public class FletchemyClient implements ClientModInitializer {
 	private KeyMapping openEquippedQuiverKey;
 
+	/** Клавиша смены стрелы. По умолчанию не назначена, включается в Mod Menu. */
+	public static KeyMapping cycleQuiverArrowKey;
+
 	@Override
 	public void onInitializeClient() {
 		MenuScreens.register(ModMenus.FLETCHING, FletchingScreen::new);
@@ -44,10 +48,28 @@ public class FletchemyClient implements ClientModInitializer {
 				"category.fletchemy"
 		));
 
+		cycleQuiverArrowKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+				"key.fletchemy.cycle_quiver_arrow",
+				InputConstants.Type.KEYSYM,
+				GLFW.GLFW_KEY_UNKNOWN,
+				"category.fletchemy"
+		));
+
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			// ПКМ отпущена: можно снова переключать комбинацией Ctrl + Shift + ПКМ.
+			if (!client.options.keyUse.isDown()) {
+				QuiverCycleInput.handled = false;
+			}
+
 			while (openEquippedQuiverKey.consumeClick()) {
 				if (client.player != null && client.screen == null) {
 					ClientPlayNetworking.send(new OpenEquippedQuiverPayload());
+				}
+			}
+
+			while (cycleQuiverArrowKey.consumeClick()) {
+				if (client.player != null && client.screen == null) {
+					ClientPlayNetworking.send(new CycleQuiverArrowPayload());
 				}
 			}
 		});

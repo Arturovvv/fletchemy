@@ -23,5 +23,6 @@
   "tooltip.fletchemy.mode.direct": "Режим: прямое попадание",
   "tooltip.fletchemy.mode.cloud_parameters_inactive": "Параметры облака в этом режиме не действуют",
   "category.fletchemy": "Fletchemy",
-  "key.fletchemy.open_equipped_quiver": "Открыть надетый колчан"
+  "key.fletchemy.open_equipped_quiver": "Открыть надетый колчан",
+  "key.fletchemy.cycle_quiver_arrow": "Переключить стрелу в колчане"
 }

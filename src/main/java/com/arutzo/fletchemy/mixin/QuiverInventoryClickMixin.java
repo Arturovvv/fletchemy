@@ -33,7 +33,7 @@ public abstract class QuiverInventoryClickMixin {
             at = @At("HEAD"),
             cancellable = true
     )
-    private void fletchemy$handleShiftRightClick(
+    private void fletchemy$handleShiftClick(
             int slotIndex,
             int button,
             ClickType clickType,
@@ -41,7 +41,7 @@ public abstract class QuiverInventoryClickMixin {
             CallbackInfo callbackInfo
     ) {
         if (clickType != ClickType.QUICK_MOVE
-                || button != 1
+                || (button != 0 && button != 1)
                 || slotIndex < 0
                 || slotIndex >= this.slots.size()) {
             return;
@@ -50,20 +50,52 @@ public abstract class QuiverInventoryClickMixin {
         Slot slot = this.slots.get(slotIndex);
         ItemStack carried = this.getCarried();
 
+        // Колчан на курсоре
         if (carried.getItem() instanceof QuiverItem) {
-            if (slot.container == player.getInventory()
-                    && QuiverItem.extractArrowFromQuiver(
-                    carried,
-                    slot,
-                    player,
-                    true
-            )) {
-                callbackInfo.cancel();
+            if (slot.container != player.getInventory()) {
+                return;
+            }
+
+            if (button == 1) {
+                // Shift + ПКМ: достать из колчана весь стак в ячейку
+                if (QuiverItem.extractArrowFromQuiver(carried, slot, player, true)) {
+                    callbackInfo.cancel();
+                }
+            } else if (slot.getItem().is(ItemTags.ARROWS)) {
+                // Shift + ЛКМ: убрать стрелы из ячейки в колчан
+                SlotAccess slotAccess = new SlotAccess() {
+                    @Override
+                    public ItemStack get() {
+                        return slot.getItem();
+                    }
+
+                    @Override
+                    public boolean set(ItemStack stack) {
+                        slot.set(stack);
+                        return true;
+                    }
+                };
+
+                if (QuiverItem.insertArrowsIntoQuiver(
+                        carried,
+                        slot.getItem(),
+                        slot,
+                        slotAccess,
+                        true,
+                        player
+                )) {
+                    callbackInfo.cancel();
+                }
             }
 
             return;
         }
 
+        if (button != 1) {
+            return;
+        }
+
+        // Стрелы на курсоре, Shift + ПКМ по колчану в ячейке
         ItemStack quiverInSlot = slot.getItem();
 
         if (quiverInSlot.getItem() instanceof QuiverItem
