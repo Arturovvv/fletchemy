@@ -21,4 +21,4 @@ https://modrinth.com/mod/fletchemy
 
 ## License
 
-Fletchemy Attribution License 1.0. See the LICENSE file.
+Apache-2.0 See the LICENSE file.
